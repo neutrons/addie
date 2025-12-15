@@ -134,6 +134,57 @@ jobs:
           name: artifact-conda-package
           path: ${{ env.PKG_NAME }}-*.conda
 
+      - name: Set version environment variable
+        run: |
+         version=$(pixi run -- versioningit .)
+         echo "Setting version to $version"
+         echo "PKG_VERSION=$version" >> $GITHUB_ENV
+
+  conda-verify:
+    name: Verify conda package
+    needs: conda-build
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        shell: bash -el {0}
+    steps:
+      - name: Setup micromamba
+        uses: mamba-org/setup-micromamba@v2
+        with:
+          environment-name: test
+          init-shell: bash
+          create-args: >-
+            python=3.11
+
+      - name: Download conda package artifact
+        uses: actions/download-artifact@v7
+        with:
+          name: artifact-conda-package
+          path: /tmp/local-channel/linux-64
+
+      - name: Install the package
+        run: |
+          micromamba install --yes -c conda-forge conda-build conda-index
+          python -m conda_index /tmp/local-channel
+          micromamba install --yes -c /tmp/local-channel -c mantid -c neutrons -c conda-forge ${{ env.PKG_NAME }}=${{ env.PKG_VERSION }}
+
+      - name: Verify the installation
+        run: |
+          pkg_version=$(micromamba list "${{ env.PKG_NAME }}" | awk -v pkg="${{ env.PKG_NAME }}" '$1 == pkg { print $2 }')
+          echo "Package version: $pkg_version"
+          module_version=$(python -c "import ${{ env.MODULE_NAME }}; print(${{ env.MODULE_NAME }}.__version__)")
+          filename=$(python -c "import ${{ env.MODULE_NAME }}; print(${{ env.MODULE_NAME }}.__file__)")
+          filetree=$(dirname "$filename")
+          echo "Module file tree: $filetree"
+          echo "Module file: $filename"
+          echo "Module version: $module_version"
+          if [ "$pkg_version" != "$module_version" ]; then
+            echo "Version mismatch!"
+            exit 1
+          else
+            echo "Versions match."
+          fi
+
   publish:
     name: Upload package to anaconda
     runs-on: ubuntu-latest
@@ -208,4 +259,3 @@ jobs:
         with:
           body: |
             GitLab pipeline for ${{ steps.env_name.outputs.name }} has been submitted for this commit: ${{ steps.trigger.outputs.web_url }}
-
