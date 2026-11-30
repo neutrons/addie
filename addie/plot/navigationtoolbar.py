@@ -1,15 +1,8 @@
 # pylint: disable=invalid-name,too-many-public-methods,too-many-arguments,non-parent-init-called,R0902,too-many-branches,C0302
 from __future__ import (absolute_import, division, print_function)
 
-from qtpy import PYQT4, PYQT5
 from qtpy.QtCore import (Signal)
-
-if PYQT5:
-    from matplotlib.backends.backend_qt5agg import NavigationToolbar2QT
-elif PYQT4:
-    from matplotlib.backends.backend_qt4agg import NavigationToolbar2QT
-else:
-    raise ImportError('do not know which matplotlib backend to use')
+from matplotlib.backends.backend_qtagg import NavigationToolbar2QT
 
 import matplotlib.image  # noqa
 from matplotlib.figure import Figure  # noqa

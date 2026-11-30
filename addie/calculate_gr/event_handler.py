@@ -1,5 +1,6 @@
 import os
 from qtpy.QtWidgets import QFileDialog, QMessageBox
+from qtpy.QtCore import Qt
 
 from addie.utilities import check_in_fixed_dir_structure, get_default_dir
 import addie.utilities.specify_plots_style as ps
@@ -259,7 +260,7 @@ def generate_gr_step2(main_window, sq_ws_name_list):
             max_q,
             pdf_filter,
             rho0)
-        if main_window.calculategr_ui.ff_check.checkState() == 2:
+        if main_window.calculategr_ui.ff_check.checkState() == Qt.Checked:
             if rho0 is None:
                 print("WARNING: rho0 is not a float. Necessary for applying meaningful Fourier filter.")
                 return

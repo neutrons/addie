@@ -94,7 +94,6 @@ file = "addie/_version.py"
 preview = ["pixi-build"] # Required until the build feature becomes stable
 channels = [
   "conda-forge",
-  "mantid-ornl",
   "mantid",
   "neutrons",
   "https://prefix.dev/pixi-build-backends", # Required for pixi build
@@ -104,10 +103,10 @@ conda-pypi-map = { "conda-forge" = "pixi-mapping.json" }
 
 [tool.pixi.dependencies]
 # Conda package dependencies
-python = ">=3.11"
+python = ">=3.13"
 configparser = "*"
 mantid-total-scattering-python-wrapper = "*"
-pyqt="*"
+pyqt6 = "*"
 periodictable = "*"
 psutil = "*"
 pystog = ">=0.5,<0.7"
@@ -124,8 +123,8 @@ hatchling = "*"
 versioningit = "*"
 
 [tool.pixi.package.run-dependencies]
-python = ">=3.11"
-mantidworkbench = ">=6.16.0,<6.17"
+python = ">=3.13"
+mantidworkbench = ">=7.0.0,<7.1"
 mantid-total-scattering-python-wrapper = "*"
 periodictable = "*"
 psutil = "*"
@@ -159,7 +158,7 @@ pytest-repeat = "*"
 pytest-xdist = "*"
 pytest-mpl = "*"
 mock = "*"
-mantidworkbench = ">=6.16.0,<6.17"
+mantidworkbench = ">=7.0.0,<7.1"
 
 [tool.pixi.feature.package.pypi-dependencies]
 toml-cli = "*"
@@ -191,8 +190,8 @@ PYTHONPATH = "${MANTID_SRC_DIR}/Framework/PythonInterface:${MANTID_BUILD_DIR}/bi
 LD_LIBRARY_PATH = "${MANTID_BUILD_DIR}/lib:${MANTID_BUILD_DIR}/bin:${LD_LIBRARY_PATH}"
 
 [tool.pixi.feature.local-mantid]
-channels = [ "conda-forge", "https://prefix.dev/pixi-build-backends", "mantid" ]
-dependencies = { mantid-developer =  ">=6.14,<7" }
+channels = [ "conda-forge", "mantid/label/nightly", "https://prefix.dev/pixi-build-backends" ]
+dependencies = { mantid-developer = ">=7.0,<8" }
 
 [tool.pixi.tasks]
 # Testing

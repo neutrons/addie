@@ -1,6 +1,6 @@
 from __future__ import (absolute_import, division, print_function)
 
-from qtpy.QtCore import QModelIndex
+from qtpy.QtCore import QModelIndex, Qt
 from qtpy.QtGui import QStandardItem, QStandardItemModel
 from qtpy.QtWidgets import QAction
 
@@ -51,7 +51,7 @@ class GofRTree(base.CustomizedTreeView):
         e :: event
         """
         button_pressed = e.button()
-        if button_pressed == 2:
+        if button_pressed == Qt.RightButton:
             # override the response for right button
             self.pop_up_menu()
         else:

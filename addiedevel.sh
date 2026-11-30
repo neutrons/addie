@@ -4,7 +4,7 @@
 if [ -n "${QT_API}" ]; then
     LOCAL_QT_API=${QT_API}
 else
-    LOCAL_QT_API="pyqt5"
+    LOCAL_QT_API="pyqt6"
 fi
 
 # select the python to start with

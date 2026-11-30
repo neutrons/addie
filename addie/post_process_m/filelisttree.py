@@ -1,4 +1,5 @@
 from qtpy.QtWidgets import QAction
+from qtpy.QtCore import Qt
 from qtpy.QtGui import QStandardItemModel
 from addie.utilities import customtreeview as base
 from addie.post_process_m import event_handler
@@ -66,7 +67,7 @@ class FileListTree(base.CustomizedTreeView):
 
     def mousePressEvent(self, e):
         button_pressed = e.button()
-        if button_pressed == 2:
+        if button_pressed == Qt.RightButton:
             base.CustomizedTreeView.mousePressEvent(self, e)
             self.pop_up_menu()
         else:

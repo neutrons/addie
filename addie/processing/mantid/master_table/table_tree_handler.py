@@ -1573,7 +1573,7 @@ class TableConfig:
                         ):
 
                             if td[_key_h1]['children'][_key_h2]['children'][_key_h3]['ui'].checkState(
-                                    0):
+                                    0) != QtCore.Qt.Unchecked:
                                 all_h3_disabled = False
                                 all_h2_disabled = False
                                 break
@@ -1586,7 +1586,7 @@ class TableConfig:
                     else:
 
                         if td[_key_h1]['children'][_key_h2]['ui'].checkState(
-                                0):
+                                0) != QtCore.Qt.Unchecked:
                             all_h2_disabled = False
 
                 if all_h2_disabled:
