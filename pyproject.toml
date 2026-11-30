@@ -165,7 +165,7 @@ mantidworkbench = ">=6.16.0,<6.17"
 toml-cli = "*"
 
 [tool.pixi.feature.package.dependencies]
-anaconda-client = ">=1.13.0,<2"
+anaconda-client = ">=1.13.0,<1.16"  # 1.16 pulls anaconda-opentelemetry, which pins vulnerable opentelemetry-api <1.44
 twine = ">=6.1.0,<7"
 versioningit = "*"
 hatch = "*"
