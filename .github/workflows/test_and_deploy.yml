@@ -118,7 +118,6 @@ jobs:
         with:
           package-name: ${{ env.PKG_NAME }}
           local-channel: /tmp/local-channel
-          python-version: "3.13"
           extra-channels: mantid neutrons
 
       - name: Verify conda package
