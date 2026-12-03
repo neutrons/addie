@@ -118,7 +118,7 @@ jobs:
         with:
           package-name: ${{ env.PKG_NAME }}
           local-channel: /tmp/local-channel
-          extra-channels: mantid neutrons
+          extra-channels: mantid neutrons oncat
 
       - name: Verify conda package
         uses: neutrons/gh-actions/pkg-verify@46e28a74c8872901c571e0493d26871afe2662fb # v2.1
