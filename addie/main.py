@@ -1126,7 +1126,7 @@ def main(config=None):
     app.setWindowIcon(QIcon(":/icon.png"))
     form = MainWindow(processing_mode=config.mode)
     form.show()
-    app.exec_()
+    app.exec()
 
 
 if __name__ == '__main__':

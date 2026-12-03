@@ -96,10 +96,12 @@ channels = [
   "conda-forge",
   "mantid",
   "neutrons",
+  "oncat",
   "https://prefix.dev/pixi-build-backends", # Required for pixi build
 ]
 platforms = ["linux-64"] # add additional platforms as needed
-conda-pypi-map = { "conda-forge" = "pixi-mapping.json", "neutrons" = "neutrons-mapping.json" }
+# Tell pixi which conda packages satisfy addie's PyPI requirements, so they are not installed twice
+conda-pypi-map = { "conda-forge" = "pixi-mapping.json", "neutrons" = "neutrons-mapping.json", "oncat" = "oncat-mapping.json" }
 
 [tool.pixi.dependencies]
 # Conda package dependencies
@@ -109,6 +111,7 @@ mantid-total-scattering-python-wrapper = "*"
 pyqt6 = "*"
 periodictable = "*"
 psutil = "*"
+pyoncat = "*"
 pystog = ">=0.5,<0.7"
 simplejson = "*"
 typing = "*"
@@ -128,6 +131,7 @@ mantidworkbench = ">=7.0.0,<7.1"
 mantid-total-scattering-python-wrapper = "*"
 periodictable = "*"
 psutil = "*"
+pyoncat = "*"
 pystog = ">=0.5,<0.7"
 simplejson = "*"
 brotli=">=1.2.0"
@@ -157,6 +161,7 @@ pytest-cov = "*"
 pytest-repeat = "*"
 pytest-xdist = "*"
 pytest-mpl = "*"
+pytest-qt = "*"
 mock = "*"
 mantidworkbench = ">=7.0.0,<7.1"
 
@@ -238,6 +243,7 @@ addie-local-mantid = {cmd ="cd $MANTID_BUILD_DIR/bin; addie $ADDIE_ARGS;", descr
 addopts = "--mpl -v --cov=addie --cov-report=term-missing"
 pythonpath = [".", "src", "scripts"]
 testpaths = ["tests"]
+qt_api = "pyqt6"
 python_files = ["test*.py"]
 norecursedirs = [
   ".git",

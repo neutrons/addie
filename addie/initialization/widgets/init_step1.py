@@ -8,7 +8,7 @@ class InitStep1(object):
     def __init__(self, parent=None):
         self.parent = parent
 
-        self.parent.ui.diamond.setFocus(True)
+        self.parent.ui.diamond.setFocus()
         self.set_statusBar()
         self.set_title()
 
