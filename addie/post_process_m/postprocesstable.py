@@ -46,7 +46,7 @@ class PostProcessTable(QTableWidget):
 
     def mousePressEvent(self, e):
         button = e.button()
-        if button == 2:
+        if button == Qt.RightButton:
             # override the response for right button
             QTableWidget.mousePressEvent(self, e)
             self.enable_disable_extract()

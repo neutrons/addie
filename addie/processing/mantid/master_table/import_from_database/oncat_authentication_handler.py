@@ -1,5 +1,6 @@
 from __future__ import (absolute_import, division, print_function)
 
+from qtpy.QtGui import QCursor
 from qtpy.QtWidgets import QMainWindow, QLineEdit, QApplication
 from addie.utilities import load_ui
 
@@ -51,8 +52,8 @@ class OncatAuthenticationWindow(QMainWindow):
 
     def center(self):
         frameGm = self.frameGeometry()
-        screen = QApplication.desktop().screenNumber(QApplication.desktop().cursor().pos())
-        centerPoint = QApplication.desktop().screenGeometry(screen).center()
+        screen = QApplication.screenAt(QCursor.pos()) or QApplication.primaryScreen()
+        centerPoint = screen.geometry().center()
         frameGm.moveCenter(centerPoint)
         self.move(frameGm.topLeft())
 

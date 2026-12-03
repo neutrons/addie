@@ -94,22 +94,24 @@ file = "addie/_version.py"
 preview = ["pixi-build"] # Required until the build feature becomes stable
 channels = [
   "conda-forge",
-  "mantid-ornl",
   "mantid",
   "neutrons",
+  "oncat",
   "https://prefix.dev/pixi-build-backends", # Required for pixi build
 ]
 platforms = ["linux-64"] # add additional platforms as needed
-conda-pypi-map = { "conda-forge" = "pixi-mapping.json" }
+# Tell pixi which conda packages satisfy addie's PyPI requirements, so they are not installed twice
+conda-pypi-map = { "conda-forge" = "pixi-mapping.json", "neutrons" = "neutrons-mapping.json", "oncat" = "oncat-mapping.json" }
 
 [tool.pixi.dependencies]
 # Conda package dependencies
-python = ">=3.11"
+python = ">=3.13"
 configparser = "*"
 mantid-total-scattering-python-wrapper = "*"
-pyqt="*"
+pyqt6 = "*"
 periodictable = "*"
 psutil = "*"
+pyoncat = "*"
 pystog = ">=0.5,<0.7"
 simplejson = "*"
 typing = "*"
@@ -124,11 +126,12 @@ hatchling = "*"
 versioningit = "*"
 
 [tool.pixi.package.run-dependencies]
-python = ">=3.11"
-mantidworkbench = ">=6.16.0,<6.17"
+python = ">=3.13"
+mantidworkbench = ">=7.0.0,<7.1"
 mantid-total-scattering-python-wrapper = "*"
 periodictable = "*"
 psutil = "*"
+pyoncat = "*"
 pystog = ">=0.5,<0.7"
 simplejson = "*"
 brotli=">=1.2.0"
@@ -158,8 +161,9 @@ pytest-cov = "*"
 pytest-repeat = "*"
 pytest-xdist = "*"
 pytest-mpl = "*"
+pytest-qt = "*"
 mock = "*"
-mantidworkbench = ">=6.16.0,<6.17"
+mantidworkbench = ">=7.0.0,<7.1"
 
 [tool.pixi.feature.package.pypi-dependencies]
 toml-cli = "*"
@@ -191,14 +195,16 @@ PYTHONPATH = "${MANTID_SRC_DIR}/Framework/PythonInterface:${MANTID_BUILD_DIR}/bi
 LD_LIBRARY_PATH = "${MANTID_BUILD_DIR}/lib:${MANTID_BUILD_DIR}/bin:${LD_LIBRARY_PATH}"
 
 [tool.pixi.feature.local-mantid]
-channels = [ "conda-forge", "https://prefix.dev/pixi-build-backends", "mantid" ]
-dependencies = { mantid-developer =  ">=6.14,<7" }
+channels = [ "conda-forge", "mantid/label/nightly", "https://prefix.dev/pixi-build-backends" ]
+dependencies = { mantid-developer = ">=7.0,<8" }
 
 [tool.pixi.tasks]
 # Testing
 test = { description = "Run the test suite with code coverage", cmd = "pytest" }
 test-import = { cmd = "python -c \"import mantid;import qtpy;import mantidqt\"", description = "Basic import test" }
 lint = { cmd = "flake8 . --count --ignore E114,E115,E116,E121,E123,E126,E133,E2,E704,E722,E741,E743,W503,F403,F405,F999 --exclude  addie/icons/icons_rc.py,.pixi/ --doctests --max-line-length 130", description = "Run ruff to check code style and linting" }
+# Running
+start_gui = { cmd = "addie --mode {{ mode }}", args = [{ arg = "mode", default = "idl" }], env = { QT_API = "pyqt6" }, description = "Launch the ADDIE GUI; pass a processing mode (idl, idl_dev, mantid) to override the default" }
 # Packaging
 conda-build-command = { cmd = "pixi build", description = "Build the conda package command" }
 conda-build = { description = "Build the conda package", depends-on = [
@@ -239,6 +245,7 @@ addie-local-mantid = {cmd ="cd $MANTID_BUILD_DIR/bin; addie $ADDIE_ARGS;", descr
 addopts = "--mpl -v --cov=addie --cov-report=term-missing"
 pythonpath = [".", "src", "scripts"]
 testpaths = ["tests"]
+qt_api = "pyqt6"
 python_files = ["test*.py"]
 norecursedirs = [
   ".git",

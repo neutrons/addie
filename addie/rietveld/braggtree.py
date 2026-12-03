@@ -1,7 +1,7 @@
 from __future__ import (absolute_import, division, print_function)
 
 import re
-from qtpy.QtCore import QModelIndex
+from qtpy.QtCore import QModelIndex, Qt
 from qtpy.QtGui import QStandardItem, QStandardItemModel
 from qtpy.QtWidgets import QAction
 from addie.utilities import customtreeview as base
@@ -427,7 +427,7 @@ class BraggTree(base.CustomizedTreeView):
 
         """
         button_pressed = e.button()
-        if button_pressed == 2:
+        if button_pressed == Qt.RightButton:
             # override the response for right button
             self.pop_up_menu()
         else:

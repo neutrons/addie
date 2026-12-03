@@ -1,19 +1,12 @@
 from __future__ import (absolute_import, division, print_function)
 from qtpy.QtWidgets import (QMessageBox)
-from qtpy import PYQT_VERSION, PYQT4, PYQT5
+from qtpy import PYQT_VERSION, QT_VERSION as QT_VERSION_STR
 from numpy.version import version as numpy_version_str
 from matplotlib import __version__ as matplotlib_version_str
 import sys
 import mantid
 from addie import __version__ as addie_version
 
-# qtpy does not provide an abstraction for this
-if PYQT5:
-    from PyQt5.QtCore import QT_VERSION_STR  # noqa
-elif PYQT4:
-    from PyQt4.QtCore import QT_VERSION_STR  # noqa
-else:
-    raise RuntimeError('unknown qt version')
 try:
     from pyoncat import __version__ as pyoncat_version  # noqa
 except ImportError:

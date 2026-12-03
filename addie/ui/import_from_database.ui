@@ -724,7 +724,7 @@
   </connection>
   <connection>
    <sender>ipts_combobox</sender>
-   <signal>currentIndexChanged(QString)</signal>
+   <signal>currentTextChanged(QString)</signal>
    <receiver>MainWindow</receiver>
    <slot>ipts_selection_changed()</slot>
    <hints>

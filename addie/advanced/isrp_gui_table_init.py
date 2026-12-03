@@ -2,6 +2,7 @@ from __future__ import (absolute_import)
 
 import os
 from qtpy.QtWidgets import (QMessageBox, QFileDialog)
+from qtpy.QtCore import Qt
 
 from addie.utilities import math_tools
 
@@ -170,7 +171,7 @@ class IsRepGuiTableInitialization(object):
         sample_info = dict()
         sample_info[self._ROW_KEY] = row
         sample_info[self._SHAPE_KEY] = 'cylindrical' if _sample_widget.currentIndex() == 0 else 'spherical'
-        sample_info[self._ABS_CORR_KEY] = 'nogo' if _abs_widget.checkState() == 0 else 'go'
+        sample_info[self._ABS_CORR_KEY] = 'nogo' if _abs_widget.checkState() == Qt.Unchecked else 'go'
         sample_info[self._FORMULA_KEY] = str(table.item(row, 3).text())
         sample_info[self._DENSITY_KEY] = str(table.item(row, 4).text())
         sample_info[self._RADIUS_KEY] = str(table.item(row, 5).text())
