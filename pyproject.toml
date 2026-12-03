@@ -99,7 +99,7 @@ channels = [
   "https://prefix.dev/pixi-build-backends", # Required for pixi build
 ]
 platforms = ["linux-64"] # add additional platforms as needed
-conda-pypi-map = { "conda-forge" = "pixi-mapping.json" }
+conda-pypi-map = { "conda-forge" = "pixi-mapping.json", "neutrons" = "neutrons-mapping.json" }
 
 [tool.pixi.dependencies]
 # Conda package dependencies

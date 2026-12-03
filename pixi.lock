@@ -2,7 +2,7 @@ version: 7
 platforms:
 - name: linux-64
   virtual-packages:
-  - __unix=0=0
+  - __unix=0
   - __linux=4.18
   - __glibc=2.28
   - __archspec=0=x86_64
@@ -516,7 +516,6 @@ environments:
       - pypi: https://files.pythonhosted.org/packages/3e/96/c40b9f3939f11dcb5e9ca2b5d17298e5d057a6474852ade3fbabe454e1f6/regex-2026.11.30-cp313-cp313-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl
       - pypi: https://files.pythonhosted.org/packages/4b/0a/54045fc8a370070c41a88ae5230224f84fb3e81afd1c7d8ec94b6c321725/pyoncat-2.9-py3-none-any.whl
       - pypi: https://files.pythonhosted.org/packages/d2/b8/f0b9b880c03a3db8eaff63d76ca751ac7d8e45483fb7a0bb9f8e5c6ce433/toml_cli-0.8.2-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/e7/ed/5eec46a8762daf3411c97b5f0dcc2f8c53cb96f821843504619a39e56d7b/pystog-0.6.7-py3-none-any.whl
   local-mantid:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -952,7 +951,6 @@ environments:
       - conda: https://conda.anaconda.org/neutrons/noarch/pystog-0.6.7-pyh4616a5c_0.conda
       - pypi: ./
       - pypi: https://files.pythonhosted.org/packages/4b/0a/54045fc8a370070c41a88ae5230224f84fb3e81afd1c7d8ec94b6c321725/pyoncat-2.9-py3-none-any.whl
-      - pypi: https://files.pythonhosted.org/packages/e7/ed/5eec46a8762daf3411c97b5f0dcc2f8c53cb96f821843504619a39e56d7b/pystog-0.6.7-py3-none-any.whl
 packages:
 - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
   build_number: 20
@@ -1459,7 +1457,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/debugpy?source=hash-mapping
+  - pkg:pypi/debugpy?source=compressed-mapping
   run_exports: {}
   size: 2844460
   timestamp: 1793558452448
@@ -1814,7 +1812,7 @@ packages:
   license: Apache-2.0
   license_family: APACHE
   purls:
-  - pkg:pypi/frozenlist?source=compressed-mapping
+  - pkg:pypi/frozenlist?source=hash-mapping
   run_exports: {}
   size: 61596
   timestamp: 1792669317640
@@ -7941,7 +7939,7 @@ packages:
   license: Apache-2.0
   license_family: APACHE
   purls:
-  - pkg:pypi/distlib?source=hash-mapping
+  - pkg:pypi/distlib?source=compressed-mapping
   run_exports: {}
   size: 305245
   timestamp: 1792175759072
@@ -8095,7 +8093,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/flexparser?source=hash-mapping
+  - pkg:pypi/flexparser?source=compressed-mapping
   run_exports: {}
   size: 30745
   timestamp: 1788605800152
@@ -8252,7 +8250,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/hatchling?source=hash-mapping
+  - pkg:pypi/hatchling?source=compressed-mapping
   run_exports: {}
   size: 62916
   timestamp: 1793191159729
@@ -8663,7 +8661,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/jsonschema?source=compressed-mapping
+  - pkg:pypi/jsonschema?source=hash-mapping
   run_exports: {}
   size: 82084
   timestamp: 1787579299493
@@ -9474,7 +9472,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/pyproject-hooks?source=hash-mapping
+  - pkg:pypi/pyproject-hooks?source=compressed-mapping
   run_exports: {}
   size: 17061
   timestamp: 1791576869230
@@ -9627,7 +9625,7 @@ packages:
   license: BSD-3-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/fastjsonschema?source=compressed-mapping
+  - pkg:pypi/fastjsonschema?source=hash-mapping
   run_exports: {}
   size: 257481
   timestamp: 1793637414172
@@ -9964,7 +9962,7 @@ packages:
   license: MIT
   license_family: MIT
   purls:
-  - pkg:pypi/scooby?source=hash-mapping
+  - pkg:pypi/scooby?source=compressed-mapping
   run_exports: {}
   size: 26886
   timestamp: 1793088930442
@@ -10125,7 +10123,7 @@ packages:
   license: BSD-2-Clause
   license_family: BSD
   purls:
-  - pkg:pypi/sphinx?source=hash-mapping
+  - pkg:pypi/sphinx?source=compressed-mapping
   run_exports: {}
   size: 1588783
   timestamp: 1792587728747
@@ -10841,6 +10839,8 @@ packages:
   - python >=3.10
   - python *
   license: GPL-3.0-or-later
+  purls:
+  - pkg:pypi/pystog?source=project-defined-mapping
   size: 35311
   timestamp: 1776457974152
 - pypi: ./
@@ -10878,9 +10878,4 @@ packages:
   - regex>=2020.7.14
   - tomlkit>=0.13.3
   - typer>=0.16.0
-  requires_python: '>=3.10'
-- pypi: https://files.pythonhosted.org/packages/e7/ed/5eec46a8762daf3411c97b5f0dcc2f8c53cb96f821843504619a39e56d7b/pystog-0.6.7-py3-none-any.whl
-  name: pystog
-  version: 0.6.7
-  sha256: 3c2ec13f7f416daf28adb17b47f3ff2197278f30db750bb95cc17cc18c740a5e
   requires_python: '>=3.10'
